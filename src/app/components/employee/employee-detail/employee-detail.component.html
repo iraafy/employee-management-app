@@ -1,0 +1,152 @@
+<div class="min-vh-100 bg-body-tertiary p-3 p-md-4">
+	<div class="container-fluid">
+
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<div>
+				<h3 class="fw-bold mb-1 text-dark">Employee Profile</h3>
+				<p class="text-secondary mb-0 small">Detail information employee.</p>
+			</div>
+
+			<button type="button" class="btn btn-outline-primary d-flex align-items-center gap-2" (click)="goToList()">
+				<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+					<path d="M0 0h24v24H0z" fill="none" />
+					<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+						<path d="m8 5l-5 5l5 5" />
+						<path d="M3 10h8c5.523 0 10 4.477 10 10v1" />
+					</g>
+				</svg>
+				Back
+			</button>
+		</div>
+
+		<div *ngIf="modelEmployee" class="row g-4 align-items-stretch">
+
+			<div class="col-12 col-lg-4 col-md-4 col-xl-4">
+				<div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+					<div class="bg-primary text-white p-4">
+						<div class="d-flex align-items-center justify-content-center mb-4">
+							<img src="./assets/images/personal-information.png" alt="personal-information" width="30%">
+						</div>
+
+						<div class="text-center">
+							<h3 class="fw-bold mb-1">{{ modelEmployee.firstName }} {{ modelEmployee.lastName }}</h3>
+
+							<div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+								<span class="badge rounded-pill bg-white bg-opacity-10 text-white border border-white border-opacity-25">
+									{{ modelEmployee.group }}
+								</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="card-body p-4">
+						<div class="d-flex justify-content-between align-items-center mb-2">
+							<span class="text-secondary small fw-semibold text-uppercase">Account Information</span>
+						</div>
+
+						<div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+							<span class="text-secondary small">Username</span>
+							<span class="fw-semibold small">{{ modelEmployee.username }}</span>
+						</div>
+
+						<div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+							<span class="text-secondary small">Employee ID</span>
+							<span class="fw-semibold small">EMP-{{ modelEmployee.id }}</span>
+						</div>
+
+						<div class="d-flex justify-content-between align-items-center py-3">
+							<span class="text-secondary small">Employment Status</span>
+							<span class="badge rounded-pill" [ngClass]="modelEmployee.status === 'Active' ? 'bg-success' : 'bg-danger'">
+								{{ modelEmployee.status }}
+							</span>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="col-12 col-md-8 col-lg-8 col-xl-8">
+				<div class="d-flex flex-column gap-4 h-100">
+
+					<div class="card border-0 shadow-sm rounded-4">
+						<div class="card-body p-4">
+							<div class="d-flex justify-content-between align-items-center mb-4">
+								<div>
+									<span class="text-primary small fw-bold text-uppercase">Personal Data</span>
+									<h5 class="fw-bold mb-0 mt-1">Personal Information</h5>
+								</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">First Name</div>
+										<div class="fw-semibold">{{ modelEmployee.firstName }}</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">Last Name</div>
+										<div class="fw-semibold">{{ modelEmployee.lastName }}</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">Email Address</div>
+										<div class="fw-semibold text-break">{{ modelEmployee.email }}</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">Date of Birth</div>
+										<div class="fw-semibold">{{ modelEmployee.birthDate | convertToDateView }}</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="card border-0 shadow-sm rounded-4 flex-grow-1">
+						<div class="card-body p-4">
+							<div class="d-flex justify-content-between align-items-center mb-4">
+								<div>
+									<span class="text-primary small fw-bold text-uppercase">Employment</span>
+									<h5 class="fw-bold mb-0 mt-1">Work Information</h5>
+								</div>
+							</div>
+
+							<div class="row g-3">
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">Department</div>
+										<div class="fw-semibold">{{ modelEmployee.group }}</div>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-6">
+									<div>
+										<div class="text-secondary small mb-2">Join Date</div>
+										<div class="fw-semibold">{{ modelEmployee.description | convertToDateView }}</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="bg-primary-subtle rounded-4 p-4 mt-3">
+								<div class="d-flex justify-content-between align-items-center gap-3">
+									<div>
+										<div class="text-primary small fw-bold text-uppercase mb-2">Basic Salary</div>
+										<h3 class="fw-bold text-dark mb-1">{{ modelEmployee.basicSalary | currencyValue}}</h3>
+										<p class="text-secondary small mb-0">/month</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

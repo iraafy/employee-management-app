@@ -1,0 +1,124 @@
+<div class="container py-5">
+
+	<div class="mb-4 card px-3 py-4 bg-primary rounded-4 text-white">
+		<div class="d-flex align-items-center justify-content-between w-100">
+			<div>
+				<h3 class="fw-bold mb-1">Form New Employee</h3>
+				<p class="mb-0">Enter employee information</p>
+			</div>
+
+			<div class="ms-auto d-none d-md-block">
+				<img src="./assets/images/employee-management.png" alt="employee-management" width="150">
+			</div>
+		</div>
+	</div>
+
+	<div *ngIf="_stringNotificationMessage" class="alert alert-danger">
+		{{ _stringNotificationMessage }}
+	</div>
+
+	<div class="card border-1 shadow-sm rounded-4">
+		<div class="card-body p-4">
+			<form>
+				<div class="row g-3">
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+						<input id="username" name="username" type="text" class="form-control" [(ngModel)]="_modelEmployee.username" #username="ngModel" required placeholder="Enter username">
+
+						<div *ngIf="username.touched && username.invalid" class="text-danger small mt-1">
+							Username is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+						<input id="firstName" name="firstName" type="text" class="form-control" [(ngModel)]="_modelEmployee.firstName" #firstName="ngModel" required placeholder="Enter first name">
+
+						<div *ngIf="firstName.touched && firstName.invalid" class="text-danger small mt-1">
+							First name is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+						<input id="lastName" name="lastName" type="text" class="form-control" [(ngModel)]="_modelEmployee.lastName" #lastName="ngModel" required placeholder="Enter last name">
+
+						<div *ngIf="lastName.touched && lastName.invalid" class="text-danger small mt-1">
+							Last name is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+						<input id="email" name="email" type="email" class="form-control" [(ngModel)]="_modelEmployee.email" #email="ngModel" required email placeholder="Enter email">
+
+						<div *ngIf="email.touched && email.errors?.['required']" class="text-danger small mt-1">
+							Email is required.
+						</div>
+
+						<div *ngIf="email.touched && email.errors?.['email']" class="text-danger small mt-1">
+							Please enter a valid email address.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="birthDate" class="form-label">Birth Date <span class="text-danger">*</span></label>
+						<input id="birthDate" name="birthDate" type="date" class="form-control" [(ngModel)]="_modelEmployee.birthDate" #birthDate="ngModel" required [max]="_dateMaximum">
+
+						<div *ngIf="birthDate.touched && birthDate.invalid" class="text-danger small mt-1">
+							Birth date is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="basicSalary" class="form-label">Basic Salary <span class="text-danger">*</span></label>
+						<input id="basicSalary" name="basicSalary" type="number" class="form-control" [(ngModel)]="_modelEmployee.basicSalary" #basicSalary="ngModel" required min="0" placeholder="Enter basic salary">
+
+						<div *ngIf="basicSalary.touched && basicSalary.invalid" class="text-danger small mt-1">
+							Please enter a valid salary.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+						<select id="status" name="status" class="form-select" [(ngModel)]="_modelEmployee.status" #status="ngModel" required>
+							<option value="">Select status</option>
+							<option value="Active">Active</option>
+							<option value="Inactive">Inactive</option>
+						</select>
+
+						<div *ngIf="status.touched && status.invalid" class="text-danger small mt-1">
+							Status is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="groupSearch" class="form-label">Group <span class="text-danger">*</span></label>
+						<select id="group" name="group" class="form-select" [(ngModel)]="_modelEmployee.group" #group="ngModel" required>
+							<option value="">Select group</option>
+							<option *ngFor="let item of _arrayEmployeeGroups" [value]="item">{{ item }}</option>
+						</select>
+
+						<div *ngIf="group.touched && group.invalid" class="text-danger small mt-1">
+							Group is required.
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-4 col-xl-4">
+						<label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+						<input id="description" name="description" type="date" class="form-control" [(ngModel)]="_modelEmployee.description" #description="ngModel" required>
+
+						<div *ngIf="description.touched && description.invalid" class="text-danger small mt-1">
+							Description is required.
+						</div>
+					</div>
+				</div>
+
+				<div class="d-flex justify-content-end gap-2 mt-4">
+					<button type="button" class="btn btn-outline-secondary" (click)="goToList()">Cancel</button>
+					<button type="submit" class="btn btn-primary" (click)="onSubmit()"> Save Employee </button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

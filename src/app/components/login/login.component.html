@@ -1,0 +1,46 @@
+<!-- Mencoba menggunakan (@if) dari Angular versi terbaru, karena di project kantor masih menggunakan directive *ngIf. -->
+<!-- Mencoba menggunakan Reactive Forms (FormControl) untuk mengeksplorasi form selain Forms (ngModel) yang digunakan di project kantor sebelumnya. -->
+
+<div class="min-vh-100 container">
+	<div class="row min-vh-100 container-custom">
+		<div class="image-card col-12 col-md-6 d-flex align-items-center justify-content-center py-3 py-md-0">
+			<img src="./assets/images/hero-list.png" alt="hero-list" class="img-fluid hero-image">
+		</div>
+
+		<div class="login-card col-12 col-md-6 d-flex flex-column justify-content-center">
+			<div class="responsive-text">
+				<h2>Employee Management</h2>
+				<p>Welcome to Employee Management Backoffice</p>
+			</div>
+
+			@if (_stringErrorMessage)
+			{
+				<div class="alert alert-danger">
+					{{ _stringErrorMessage }}
+				</div>
+			}
+
+			<form [formGroup]="_loginForm" (ngSubmit)="onSubmit()">
+				<div class="mb-3 mt-4">
+					<label class="form-label">Username</label>
+					<input type="text" class="form-control" formControlName="username" placeholder="Enter username">
+					@if (_loginForm.get('username')?.touched && _loginForm.get('username')?.invalid)
+					{
+						<small class="text-danger">Username wajib diisi.</small>
+					}
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">Password</label>
+					<input type="password" class="form-control" formControlName="password" placeholder="Enter password">
+					@if (_loginForm.get('password')?.touched && _loginForm.get('password')?.invalid)
+					{
+						<small class="text-danger">Password wajib diisi.</small>
+					}
+				</div>
+
+				<button type="submit" class="btn btn-primary w-100 mb-4">Login</button>
+			</form>
+		</div>
+	</div>
+</div>
