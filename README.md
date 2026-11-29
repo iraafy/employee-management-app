@@ -8,7 +8,7 @@ A web-based Employee Management Application built with Angular and Bootstrap 5.
 - **Employee Management** – Create, view, update, and delete employee data.
 - **Search and Filtering** – Search employees by name, username, email, group, and status.
 - **Sorting and Pagination** – Sort and navigate employee data across multiple pages.
-- **Form Validation** – Validate required fields, email format, salary, and birth date using Template-driven Forms and Reactive Forms.
+- **Form Validation** – Validate required fields, email format, salary, and birth date.
 - **Angular Features** – Exploring different approaches using Template-driven Forms (`ngModel`), Reactive Forms (`FormGroup`), structural directives (`*ngIf`, `*ngFor`), and built-in control flow (`@if`, `@for`).
 - **Responsive Design** – Responsive layout for desktop and mobile devices using Bootstrap.
 - **Local Storage** – Persist employee data in the browser, even after closing or refreshing the page, unless browser data or Local Storage is cleared.
